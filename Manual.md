@@ -40,24 +40,27 @@ The web tool offers two export options, allowing users to download the metadata 
 .JSON \- 
 
 .YAML file contains annotations for the dynamics experiment of molecular structure. This section contains structure identification data and experimental method information.
-
-file\_identification:  
-  name: MD Tutorial \- Lysozyme in Water  
+```
+administrative:  
+  name: MD Tutorial - Lysozyme in Water  
   description: http://www.mdtutorials.com/gmx/lysozyme/  
-  authors:  
-	\- 0000-0002-7748-5590  
-  simulation\_year: 2025  
-main\_information:  
-  AWH\_adaptive\_biasing: false  
-  force\_field: GROMOS96  
-  free\_energy\_calculation: no  
-  simulation\_length: 1000  
-  simulation\_time\_step: 0.002  
-  simulation\_type: molecular dynamics  
-  statistical\_ensamble: NpT (isothermal-isobaric)  
-  umbrella\_sampling: false  
-  ...
-
+  creator: "0000-0002-7748-5590"
+  publication_year: 2025  
+  publishing_institution: "CEITEC, Masaryk University"
+simulation:  
+  forcefield: amber99
+  inputrec:
+      DispCorr: EnerPres
+      QMMM: "false"
+      bd-fric: 0
+      comm-mode: Linear
+      coulomb-modifier: Potential-shift
+      nstcomm: 100
+      nstenergy: 5000
+      nsteps: 500000
+      tcoupl: V-rescale
+...
+```
 # HTTP API
 
 In addition to the Web application, HTTP API is available for integration into workflows or other systems, such as data repositories. The user of the API will similarly to the web interface upload the .TPR, .GRO and .TOP, along with a JSON or YAML document for optional annotations, via a POST request. In response, the API returns a JSON document with the request ID attribute, which is then used to retrieve the results of the annotation pipeline. A subsequent GET request with the request ID parameter in the URL is then required to obtain metadata annotations.
@@ -93,7 +96,7 @@ See the advanced documentation in the [README](https://github.com/sb-ncbr/gromac
         "publication_year": 2025,
         "publishing_institution": "https://ror.org/009nz6031",
         "title": "GROMACS Tutorial - Lysozyme in Water"
-    
+    },
     "simulated_object": {
         "protein_id": [
             {
