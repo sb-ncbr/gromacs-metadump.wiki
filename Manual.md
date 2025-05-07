@@ -76,6 +76,11 @@ The final option for executing GROMACS MetaDump is via the command line. This op
 2. Clone this repositoy - especialy `cli` folder of this repository.
 3. Install requirements.txt if required.
 
+or if you don't want to install anything, we have prepared our build of GROMACS with GROMACS MetaDump CLI in the Docker container:
+```
+cerit.io/ceitec-biodata/gromacs-metadump:v1.0
+```
+
 ## Usage
 
 ### Basic usage
@@ -84,6 +89,12 @@ With TPR only, result in JSON format
 ```
 pytohn3 gmxextract.py --tpr <path to TPR file> --format json
 ```
+
+### Basic usage with container
+```
+docker run --rm -v <path_to_my_data>:/data cerit.io/ceitec-biodata/gromacs-metadump:v1.0 python3 gmxextract.py --tpr <path to TPR file> --format json
+```
+
 
 ### Advanced usage
 See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
