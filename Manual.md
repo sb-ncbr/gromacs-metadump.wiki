@@ -61,24 +61,26 @@ simulation:
       tcoupl: V-rescale
 ...
 ```
-# HTTP API
 
-In addition to the Web application, HTTP API is available for integration into workflows or other systems, such as data repositories. The user of the API will similarly to the web interface upload the .TPR, .GRO and .TOP, along with a JSON or YAML document for optional annotations, via a POST request. In response, the API returns a JSON document with the request ID attribute, which is then used to retrieve the results of the annotation pipeline. A subsequent GET request with the request ID parameter in the URL is then required to obtain metadata annotations.
-
-# Command Line
+# Command Line Usage
 
 The final option for executing GROMACS MetaDump is via the command line. This option eliminates the necessity for transmitting MD data over the internet, thereby ensuring on-premise functionality. However, the utilisation of a Docker is compulsory for the execution of the software, since we are employing a modified version of the GROMACS dump tool. The user is required to mount the data into the running container, execute the script, and retrieve the metadata annotations.
 
 ## Installation
 
-1. Clone and build our version of GROMACS from the repository https://github.com/rrandiak/gromacs/tree/devel on `devel` branch.
-    * Refer to the official installation guide: https://manual.gromacs.org/documentation/current/install-guide/index.html
-2. Clone this repositoy - especialy `cli` folder of this repository.
-3. Install requirements.txt if required.
+Instalation requires to have downloaded and installed our version of GROMACS `dump` utility, which has been modified to effectively export data about the simulation in JSON format.
+
+1. git clone -b devel https://github.com/rrandiak/gromacs.git /path/to/download/gromacs
+2. Build and install this GROMACS
+  - Refer to the official installation guide: https://manual.gromacs.org/documentation/current/install-guide/index.html
+3. Clone this repositoy - especialy cli folder of this repository.
+4. Install `requirements.txt` in `cli` folder.
+
+Ensure `gmx` binary is at `/opt/gromacs/bin/gmx` or for any custom path you will have to specify `--gmx_bin` for the extractor script.
 
 or if you don't want to install anything, we have prepared our build of GROMACS with GROMACS MetaDump CLI in the Docker container:
 ```
-cerit.io/ceitec-biodata/gromacs-metadump:v1.0
+cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.0
 ```
 
 ## Usage
@@ -89,27 +91,54 @@ With TPR only, result in JSON format
 ```
 pytohn3 gmxextract.py --tpr <path to TPR file> --format json
 ```
+By default, output is JSON to stdout.
 
 ### Basic usage with container
 ```
 docker run --rm -v <path_to_my_data>:/data cerit.io/ceitec-biodata/gromacs-metadump:v1.0 python3 gmxextract.py --tpr <path to TPR file> --format json
 ```
 
+### Supported Options
 
-### Advanced usage
+| Option             | Description                                                                 |
+| ------------------ | --------------------------------------------------------------------------- |
+| `--tpr PATH`       | **(Required)** Path to the `.tpr` file.                                      |
+| `--gro PATH`       | Path to the `.gro` structure file.                                           |
+| `--top PATH`       | Path to the `.top` topology file.                                            |
+| `--opt PATH`       | Path to an optional metadata file (`.json` or `.yaml`).                      |
+| `--archive PATH`   | Path to an archive (`.zip`, `.tar`, `.gz`, etc.), processes all contained files. |
+| `--gmx_bin PATH`   | Location of your `gmx` binary (default: `/opt/gromacs/bin/gmx`).             |
+| `--format FORMAT`  | Output format: `json` or `yaml` (default: `json`).                           |
+| `--verbose`        | Print detailed command and parsing logs.                                     |
+
+> **Note:** If `--archive` is provided, individual file flags are ignored.
+
+### Examples
+
+- **Extract from TPR only**  
+  ```bash
+  python3 gmxextract.py --tpr run.tpr --verbose
+  ```
+
+- **Extract from multiple inputs**  
+  ```bash
+  python3 gmxextract.py     --tpr run.tpr     --gro run.gro     --top topol.top     --opt extra.json     --format yaml
+  ```
+
+- **Extract from archive**  
+  ```bash
+  python3 gmxextract.py --archive simulation.zip
+  ```
+### More examples and advanced usage
 See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
 
-# HTTP API
+# API Usage
 
 In addition to the Web application, HTTP API is available for integration into workflows or other systems, such as data repositories. The user of the API will similarly to the web interface upload the .TPR, .GRO and .TOP, along with a JSON or YAML document for optional annotations, via a POST request. In response, the API returns a JSON document with the request ID attribute, which is then used to retrieve the results of the annotation pipeline. A subsequent GET request with the request ID parameter in the URL is then required to obtain metadata annotations.
 
-## 2. API Usage
+### Endpoints
 
-The Web API is exposed publicly without authentication and it offers the same extraction functionality as `CLI` through the web asynchronously. Please refer to following supported API endpoints:
-
-### 2.2 Endpoints
-
-#### 2.2.1 Create Job
+#### Create Job
 
 ```
 POST https://gmd.ceitec.cz/api/annotate
@@ -124,11 +153,12 @@ POST https://gmd.ceitec.cz/api/annotate
   {
     "uuid":       "<job_uuid>",
     "status_url": "https://.../api/annotate/<job_uuid>",
-    "results_url":"https://.../api/annotate/<job_uuid>/results"
+    "results_url":"https://.../api/annotate/<job_uuid>/results",
+    "pin": "number_code_pin"
   }
   ```
 
-#### 2.2.2 Update Job
+#### Update Job
 
 ```
 POST https://gmd.ceitec.cz/api/annotate/{uuid}
@@ -142,7 +172,7 @@ POST https://gmd.ceitec.cz/api/annotate/{uuid}
   { "uuid": "<job_uuid>" }
   ```
 
-#### 2.2.3 Get Status
+#### Get Status
 
 ```
 GET https://gmd.ceitec.cz/api/annotate/{uuid}
@@ -160,7 +190,7 @@ GET https://gmd.ceitec.cz/api/annotate/{uuid}
   }
   ```
 
-#### 2.2.4 Get Results
+#### Get Results
 
 ```
 GET https://gmd.ceitec.cz/api/annotate/{uuid}/results
@@ -173,7 +203,7 @@ GET https://gmd.ceitec.cz/api/annotate/{uuid}/results
   curl -X GET https://gmd.ceitec.cz/api/annotate/$UUID/results -o metadata.json
   ```
 
-#### 2.2.5 Delete Job (optional)
+#### Delete Job (optional)
 
 ```
 DELETE https://gmd.ceitec.cz/api/annotate/{uuid}
@@ -188,9 +218,9 @@ DELETE https://gmd.ceitec.cz/api/annotate/{uuid}
 
 ---
 
-## 3. Examples
+## Examples
 
-### 3.1 `curl` Workflow
+### `curl` Workflow
 
 ```bash
 # 1) Create
