@@ -99,7 +99,7 @@ docker run --rm -v <path_to_my_data>:/data cerit.io/ceitec-biodata/gromacs-metad
 ### Advanced usage
 See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
 
-## Definition of Optional metadata
+## Optional metadata
 ```
 {
     "administrative": {
