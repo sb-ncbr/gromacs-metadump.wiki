@@ -99,23 +99,147 @@ docker run --rm -v <path_to_my_data>:/data cerit.io/ceitec-biodata/gromacs-metad
 ### Advanced usage
 See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
 
-## Optional metadata
+# HTTP API
+
+In addition to the Web application, HTTP API is available for integration into workflows or other systems, such as data repositories. The user of the API will similarly to the web interface upload the .TPR, .GRO and .TOP, along with a JSON or YAML document for optional annotations, via a POST request. In response, the API returns a JSON document with the request ID attribute, which is then used to retrieve the results of the annotation pipeline. A subsequent GET request with the request ID parameter in the URL is then required to obtain metadata annotations.
+
+## 2. API Usage
+
+The Web API is exposed publicly without authentication and it offers the same extraction functionality as `CLI` through the web asynchronously. Please refer to following supported API endpoints:
+
+### 2.2 Endpoints
+
+#### 2.2.1 Create Job
+
+```
+POST https://gmd.ceitec.cz/api/annotate
+```
+
+- **Form Data**:
+  - Files (`tpr`, `gro`, `top`, `opt`, or archives)
+  - Optional `keep=true|false`
+- **Response** (HTTP 202 Accepted):
+
+  ```json
+  {
+    "uuid":       "<job_uuid>",
+    "status_url": "https://.../api/annotate/<job_uuid>",
+    "results_url":"https://.../api/annotate/<job_uuid>/results"
+  }
+  ```
+
+#### 2.2.2 Update Job
+
+```
+POST https://gmd.ceitec.cz/api/annotate/{uuid}
+```
+
+- **Form Data**: Additional files
+- **Behavior**: Skips duplicates, re-queues the job
+- **Response**:
+
+  ```json
+  { "uuid": "<job_uuid>" }
+  ```
+
+#### 2.2.3 Get Status
+
+```
+GET https://gmd.ceitec.cz/api/annotate/{uuid}
+```
+
+- **Response** (HTTP 200):
+
+  ```json
+  {
+    "uuid":        "<job_uuid>",
+    "status":      "pending" | "processing" | "completed",
+    "created":     "2025-05-11T14:23:00Z",
+    "options":     { "keep": false },
+    "results_url": "https://.../api/annotate/<job_uuid>/results"  // if completed
+  }
+  ```
+
+#### 2.2.4 Get Results
+
+```
+GET https://gmd.ceitec.cz/api/annotate/{uuid}/results
+```
+
+- **Response**:  JSON metadata file
+- **Example**:
+
+  ```bash
+  curl -X GET https://gmd.ceitec.cz/api/annotate/$UUID/results -o metadata.json
+  ```
+
+#### 2.2.5 Delete Job (optional)
+
+```
+DELETE https://gmd.ceitec.cz/api/annotate/{uuid}
+```
+
+- **Form Data**: `pin=<6-digit PIN>`
+- **Response** (HTTP 200):
+
+  ```json
+  { "message": "Job <uuid> deleted" }
+  ```
+
+---
+
+## 3. Examples
+
+### 3.1 `curl` Workflow
+
+```bash
+# 1) Create
+resp=$(curl -s -X POST https://gmd.ceitec.cz/api/annotate   -F "tpr=@run.tpr"   -F "keep=true")
+uuid=$(echo "$resp" | jq -r .uuid)
+
+# 2) Poll until completed
+while true; do
+  status=$(curl -s https://gmd.ceitec.cz/api/annotate/"$uuid" | jq -r .status)
+  echo "Status: $status"
+  [[ $status == "completed" ]] && break
+  sleep 5
+done
+
+# 3) Download results
+curl -s https://gmd.ceitec.cz/api/annotate/"$uuid"/results -o metadata.json
+
+# 4) Delete job (if desired)
+# curl -s -X DELETE https://gmd.ceitec.cz/api/annotate/"$uuid" -F "pin=<PIN>"
+```
+
+# Optional metadata
 ```
 {
     "administrative": {
         "creator": "0000-0002-7748-5590",
         "publication_year": 2025,
         "publishing_institution": "https://ror.org/009nz6031",
-        "title": "GROMACS Tutorial - Lysozyme in Water"
+        "title": "GROMACS Tutorial - Lysozyme in Water",
+        "identifier": "Persistant identifier - e.g. DOI"
     },
     "simulated_object": {
         "protein_id": [
             {
                 "identifier": "1AKI",
-                "type": "PDB ID"
+                "type": "PDB ID | Uniprot ID"
             }
         ],
-        "solvent": {}
+        "solvent": {
+            "type": "Water | Water and Ions | Water and Organic Solvent | Other",
+            "name": "",
+            "concetration": ""
+        },
+        "ligand_id": [
+            {
+                "identifier": "...",
+                "type": "PDB Ligand ID | PubChem CID | ChEMBL ID | DrugBank ID | ZINC ID | HMDB ID | KEGG Compound ID"
+            }
+        ]
     }
 }
 ```
