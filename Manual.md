@@ -6,34 +6,44 @@ The tool provides three distinct modes of access: a web-based user interface for
 
 # Web application
 
-## The Main Page
+## 1. The Main Page
 
+![manual-frontpage](https://github.com/user-attachments/assets/10f43d0e-051b-449a-9aa3-355aae12ba60)
+
+### Uploading data (A.)
 The main page allows uploading the chosen structure from computer files. The molecular structures can be uploaded in .TPR, .GRO and .TOP files type. The tool can process any combination of these three input files. Structures can be also provided in a .ZIP or .TAR(.GZ) archive. 
 
-Users can add extra information by using the *ADD OPTIONAL METADATA* button. Fields that require manual input, such as dataset title, authors, funding information, and keywords, can be edited through this integrated metadata editor. Providing this metadata is beneficial for preparing your dataset for FAIR publishing.
+### Submit & Annotate (B.)
+The *ANNOTATE* button redirects the user to the molecular structure annotation results page.
+
+### Add optional metadata (C.)
+Users can add extra information by using the *ADD OPTIONAL METADATA* button. Fields that require manual input, such as dataset title, authors can be edited through this integrated metadata editor. Providing this metadata is beneficial for preparing your dataset for FAIR publishing.
 
 ![image1](https://github.com/user-attachments/assets/435635af-cbd3-42e0-bd69-c87e7a1010e0)
 
-The *ANNOTATE* button redirects the user to the molecular structure annotation results page.
+### Sessions
+In the section **Session**, it is possible to access the result of annotation from previous submissions. Each session has a random ID assigned to ensure private access. This section will show up only if you had previous annotations jobs.
 
-In the section **Session**, it is possible to access the result of annotation from previous submissions. Each session has a random ID assigned to ensure private access.
-
+### Examples
 The Main page also offers **Examples**, which provide interesting information for the research community.
 
-## Annotation results page
+## 2. Annotation results page
 
 ### Summary information about the structure
 
 This information consists of the Session with ID of the structure, Job status and Session Expiration, which indicates when the data store will expire.
 
-This section is followed by a list of all the file types used to create annotations.  
-![image2](https://github.com/user-attachments/assets/9b545bf8-51d2-4486-8889-22c8bca3cd49)
+This section is followed by a list of all the file types used to create annotations. 
 
-
-### Result download
+Users are able to download metadata annotations in JSON or YAML format by clicking on the button *DOWNLOAD METADATA*
 
 Users can preview and modify their metadata before finalizing the annotation using the *VIEW ANNOTATION*. They will be redirected to the website’s metadata editor, where they can edit optional annotations and review the automatically extracted ones.  
-![image3](https://github.com/user-attachments/assets/8661afe0-8657-4c7a-9982-e4ff4728d0b3)
+
+![manual-annotations-results](https://github.com/user-attachments/assets/e8f53186-46f7-4b29-b41c-ebacb6985cfc)
+
+## 3. Annotation editor
+
+![image](https://github.com/user-attachments/assets/fb7184bc-547e-42e2-b301-bb50569f11d5)
 
 The web tool offers two export options, allowing users to download the metadata annotation as a JSON or YAML file.
 
