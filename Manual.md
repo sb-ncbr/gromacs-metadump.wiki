@@ -10,13 +10,13 @@ The tool provides three distinct modes of access: a web-based user interface for
 
 ![manual-frontpage](https://github.com/user-attachments/assets/10f43d0e-051b-449a-9aa3-355aae12ba60)
 
-### Uploading data (A.)
+### Uploading data (A)
 The main page allows uploading the chosen structure from computer files. The molecular structures can be uploaded in .TPR, .GRO and .TOP files type. The tool can process any combination of these three input files. Structures can be also provided in a .ZIP or .TAR(.GZ) archive. 
 
-### Submit & Annotate (B.)
+### Submit & Annotate (B)
 The *ANNOTATE* button redirects the user to the molecular structure annotation results page.
 
-### Add optional metadata (C.)
+### Add optional metadata (C)
 Users can add extra information by using the *ADD OPTIONAL METADATA* button. Fields that require manual input, such as dataset title, authors can be edited through this integrated metadata editor. Providing this metadata is beneficial for preparing your dataset for FAIR publishing.
 
 ![image1](https://github.com/user-attachments/assets/435635af-cbd3-42e0-bd69-c87e7a1010e0)
