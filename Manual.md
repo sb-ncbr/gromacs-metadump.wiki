@@ -47,10 +47,9 @@ Users can preview and modify their metadata before finalizing the annotation usi
 
 The web tool offers two export options, allowing users to download the metadata annotation as a JSON or YAML file.
 
-.JSON \- 
-
-.YAML file contains annotations for the dynamics experiment of molecular structure. This section contains structure identification data and experimental method information.
-```
+### Example of `yaml` output
+`.yaml` file contains annotations for the dynamics experiment of molecular structure. This section contains structure identification data and experimental method information.
+```YAML
 administrative:  
   name: MD Tutorial - Lysozyme in Water  
   description: http://www.mdtutorials.com/gmx/lysozyme/  
@@ -133,7 +132,14 @@ docker run --rm -v $(pwd)/data:/data cerit.io/ceitec-biodata-pub/gromacs-metadum
 
 - **Extract from multiple inputs**  
   ```bash
-  python3 gmxextract.py     --tpr run.tpr     --gro run.gro     --top topol.top     --opt extra.json     --format yaml
+  python3 gmxextract.py --tpr run.tpr --gro run.gro --top topol.top --opt extra.json --format yaml
+  ```
+
+- **Extract with custom GROMACS binary**
+This is mainly used if you are using more version of GROMACS - our custom and your general GROMACS.
+  
+  ```bash
+  python3 gmxextract.py --tpr run.tpr --gro run.gro --top topol.top --opt extra.json --format yaml --gmx_bin /path/to/gmx
   ```
 
 - **Extract from archive**  
