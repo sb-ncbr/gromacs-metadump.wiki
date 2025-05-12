@@ -90,7 +90,7 @@ Ensure `gmx` binary is at `/opt/gromacs/bin/gmx` or for any custom path you will
 
 or if you don't want to install anything, we have prepared our build of GROMACS with GROMACS MetaDump CLI in the Docker container:
 ```
-cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.0
+cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2
 ```
 
 ## Usage
@@ -105,7 +105,8 @@ By default, output is JSON to stdout.
 
 ### Basic usage with container
 ```
-docker run --rm -v <path_to_my_data>:/data cerit.io/ceitec-biodata/gromacs-metadump:v1.0 python3 gmxextract.py --tpr <path to TPR file> --format json
+docker run --rm -v $(pwd)/data:/data cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2 \
+       python3 gmxextract.py --tpr /data/run.tpr --format json
 ```
 
 ### Supported Options
