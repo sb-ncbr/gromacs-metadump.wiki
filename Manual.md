@@ -2,7 +2,7 @@
 
 GROMACS MetaDump is designed to help you create FAIR metadata annotations to a biomolecular simulation dataset by extracting information from GROMACS files. The tool is freely available and requires no registration to use.
 
-The tool provides three distinct modes of access: a web-based user interface for interactive use, a REST API for automated workflows, and a Python script running in the Docker container.
+The tool provides three distinct modes of access: a web-based user interface for interactive use, an API for automated workflows, and a Python script running in the Docker container.
 
 # Web application
 
@@ -11,21 +11,22 @@ The tool provides three distinct modes of access: a web-based user interface for
 ![manual-frontpage](https://github.com/user-attachments/assets/10f43d0e-051b-449a-9aa3-355aae12ba60)
 
 ### Uploading data (A)
-The main page allows uploading the chosen structure from computer files. The molecular structures can be uploaded in .TPR, .GRO and .TOP files type. The tool can process any combination of these three input files. Structures can be also provided in a .ZIP or .TAR(.GZ) archive. 
+The main page allows uploading the chosen structure from computer files. The molecular structures can be uploaded in .tpr, .gro and .top file types. The tool can process any combination of these three input files. Structures can also be provided in a .zip or .tar(.gz) archive. 
 
 ### Submit & Annotate (B)
 The *ANNOTATE* button redirects the user to the molecular structure annotation results page.
 
 ### Add optional metadata (C)
-Users can add extra information by using the *ADD OPTIONAL METADATA* button. Fields that require manual input, such as dataset title, authors can be edited through this integrated metadata editor. Providing this metadata is beneficial for preparing your dataset for FAIR publishing.
+Users can add extra information by using the *ADD OPTIONAL METADATA* button. Fields that require manual input, such as the dataset title and authors, can be edited through this integrated metadata editor. Providing this metadata is beneficial for preparing your dataset for FAIR publishing.
 
 ![image1](https://github.com/user-attachments/assets/435635af-cbd3-42e0-bd69-c87e7a1010e0)
 
-### Sessions
-In the section **Session**, it is possible to access the result of annotation from previous submissions. Each session has a random ID assigned to ensure private access. This section will show up only if you had previous annotations jobs.
-
 ### Examples
-The Main page also offers **Examples**, which provide interesting information for the research community.
+The Main page showcases GROMACS MetaDump's output on three selected **Examples**, which provide interesting information for the research community.
+
+### Sessions
+In the section **Session**, it is possible to access the result of annotation from previous submissions. Each session has a random ID assigned to ensure private access. This section will show up only if you have previous annotation jobs.
+
 
 ## 2. Annotation results page
 
@@ -37,7 +38,7 @@ This section is followed by a list of all the file types used to create annotati
 
 Users are able to download metadata annotations in JSON or YAML format by clicking on the button *DOWNLOAD METADATA*
 
-Users can preview and modify their metadata before finalizing the annotation using the *VIEW ANNOTATION*. They will be redirected to the website’s metadata editor, where they can edit optional annotations and review the automatically extracted ones.  
+Users can preview and modify their metadata before finalising the annotation using the *VIEW ANNOTATION*. They will be redirected to the website’s metadata editor, where they can edit optional annotations and review the automatically extracted ones.  
 
 ![manual-annotations-results](https://github.com/user-attachments/assets/e8f53186-46f7-4b29-b41c-ebacb6985cfc)
 
@@ -70,88 +71,8 @@ simulation:
       tcoupl: V-rescale
 ...
 ```
-
-# Command Line Usage
-
-The final option for executing GROMACS MetaDump is via the command line. This option eliminates the necessity for transmitting MD data over the internet, thereby ensuring on-premise functionality. However, the utilisation of a Docker is compulsory for the execution of the software, since we are employing a modified version of the GROMACS dump tool. The user is required to mount the data into the running container, execute the script, and retrieve the metadata annotations.
-
-## Installation
-
-Instalation requires to have downloaded and installed our version of GROMACS `dump` utility, which has been modified to effectively export data about the simulation in JSON format.
-
-1. git clone -b devel https://github.com/rrandiak/gromacs.git /path/to/download/gromacs
-2. Build and install this GROMACS
-  - Refer to the official installation guide: https://manual.gromacs.org/documentation/current/install-guide/index.html
-3. Clone this repositoy - especialy cli folder of this repository.
-4. Install `requirements.txt` in `cli` folder.
-
-Ensure `gmx` binary is at `/opt/gromacs/bin/gmx` or for any custom path you will have to specify `--gmx_bin` for the extractor script.
-
-or if you don't want to install anything, we have prepared our build of GROMACS with GROMACS MetaDump CLI in the Docker container:
-```
-cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2
-```
-
-## Usage
-
-### Basic usage
-
-With TPR only, result in JSON format
-```
-pytohn3 gmxextract.py --tpr <path to TPR file> --format json
-```
-By default, output is JSON to stdout.
-
-### Basic usage with container
-```
-docker run --rm -v $(pwd)/data:/data cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2 \
-       python3 gmxextract.py --tpr /data/run.tpr --format json
-```
-
-### Supported Options
-
-| Option             | Description                                                                 |
-| ------------------ | --------------------------------------------------------------------------- |
-| `--tpr PATH`       | **(Required)** Path to the `.tpr` file.                                      |
-| `--gro PATH`       | Path to the `.gro` structure file.                                           |
-| `--top PATH`       | Path to the `.top` topology file.                                            |
-| `--opt PATH`       | Path to an optional metadata file (`.json` or `.yaml`).                      |
-| `--archive PATH`   | Path to an archive (`.zip`, `.tar`, `.gz`, etc.), processes all contained files. |
-| `--gmx_bin PATH`   | Location of your `gmx` binary (default: `/opt/gromacs/bin/gmx`).             |
-| `--format FORMAT`  | Output format: `json` or `yaml` (default: `json`).                           |
-| `--verbose`        | Print detailed command and parsing logs.                                     |
-
-> **Note:** If `--archive` is provided, individual file flags are ignored.
-
-### Examples
-
-- **Extract from TPR only**  
-  ```bash
-  python3 gmxextract.py --tpr run.tpr --verbose
-  ```
-
-- **Extract from multiple inputs**  
-  ```bash
-  python3 gmxextract.py --tpr run.tpr --gro run.gro --top topol.top --opt extra.json --format yaml
-  ```
-
-- **Extract with custom GROMACS binary**
-This is mainly used if you are using more version of GROMACS - our custom and your general GROMACS.
-  
-  ```bash
-  python3 gmxextract.py --tpr run.tpr --gro run.gro --top topol.top --opt extra.json --format yaml --gmx_bin /path/to/gmx
-  ```
-
-- **Extract from archive**  
-  ```bash
-  python3 gmxextract.py --archive simulation.zip
-  ```
-### More examples and advanced usage
-See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
-
 # API Usage
-
-In addition to the Web application, HTTP API is available for integration into workflows or other systems, such as data repositories. The user of the API will similarly to the web interface upload the .TPR, .GRO and .TOP, along with a JSON or YAML document for optional annotations, via a POST request. In response, the API returns a JSON document with the request ID attribute, which is then used to retrieve the results of the annotation pipeline. A subsequent GET request with the request ID parameter in the URL is then required to obtain metadata annotations.
+In addition to the web application, an HTTP API is available to integrate into workflows or other systems, such as data repositories. Users of the API will upload the .tpr, .gro, and .top, along with a JSON or YAML document for optional annotations, similarly to the web interface, via a POST request. In response, the API returns a JSON document containing a request ID attribute, which can be used to retrieve the results of the annotation pipeline. A subsequent GET request with the request ID parameter in the URL is then required to obtain metadata annotations.
 
 ### Endpoints
 
@@ -235,7 +156,7 @@ DELETE https://gmd.ceitec.cz/api/annotate/{uuid}
 
 ---
 
-## Examples
+### Examples
 
 ### `curl` Workflow
 
@@ -258,6 +179,86 @@ curl -s https://gmd.ceitec.cz/api/annotate/"$uuid"/results -o metadata.json
 # 4) Delete job (if desired)
 # curl -s -X DELETE https://gmd.ceitec.cz/api/annotate/"$uuid" -F "pin=<PIN>"
 ```
+
+# Command Line Usage
+
+Another way to execute GROMACS MetaDump is through the command line. This option eliminates the necessity for transmitting molecular dynamics (MD) data over the internet, thereby ensuring on-premise functionality. However, the utilisation of Docker is compulsory for the execution of the software, since a modified version of the GROMACS dump tool is employed. The user is required to mount the data into the running container, execute the script, and then retrieve the metadata annotations. 
+
+## Installation
+
+Installation requires downloading and installing our GROMACS `dump` utility version, which has been modified to export data about the simulation in JSON format effectively.
+
+1. git clone -b devel https://github.com/rrandiak/gromacs.git /path/to/download/gromacs
+2. Build and install this GROMACS
+  - Refer to the official installation guide: https://manual.gromacs.org/documentation/current/install-guide/index.html
+3. Clone this repository - especially the cli folder of this repository.
+4. Install `requirements.txt` in `cli` folder.
+
+Ensure `gmx` binary is at `/opt/gromacs/bin/gmx` or for any custom path you will have to specify `--gmx_bin` for the extractor script.
+
+Or if you don't want to install anything, we have prepared our build of GROMACS with GROMACS MetaDump CLI in the Docker container:
+```
+cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2
+```
+
+## Usage
+
+### Basic usage
+
+With TPR only, the result is in JSON format
+```
+pytohn3 gmxextract.py --tpr <path to TPR file> --format json
+```
+By default, output is JSON to stdout.
+
+### Basic usage with container
+```
+docker run --rm -v $(pwd)/data:/data cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2 \
+       python3 gmxextract.py --tpr /data/run.tpr --format json
+```
+
+### Supported Options
+
+| Option             | Description                                                                 |
+| ------------------ | --------------------------------------------------------------------------- |
+| `--tpr PATH`       | **(Required)** Path to the `.tpr` file.                                      |
+| `--gro PATH`       | Path to the `.gro` structure file.                                           |
+| `--top PATH`       | Path to the `.top` topology file.                                            |
+| `--opt PATH`       | Path to an optional metadata file (`.json` or `.yaml`).                      |
+| `--archive PATH`   | Path to an archive (`.zip`, `.tar`, `.gz`, etc.), processes all contained files. |
+| `--gmx_bin PATH`   | Location of your `gmx` binary (default: `/opt/gromacs/bin/gmx`).             |
+| `--format FORMAT`  | Output format: `json` or `yaml` (default: `json`).                           |
+| `--verbose`        | Print detailed command and parsing logs.                                     |
+
+> **Note:** If `--archive` is provided, individual file flags are ignored.
+
+### Examples
+
+- **Extract from TPR only**  
+  ```bash
+  python3 gmxextract.py --tpr run.tpr --verbose
+  ```
+
+- **Extract from multiple inputs**  
+  ```bash
+  python3 gmxextract.py --tpr run.tpr --gro run.gro --top topol.top --opt extra.json --format yaml
+  ```
+
+- **Extract with custom GROMACS binary**
+This is mainly used if you are using more versions of GROMACS - our custom and your general GROMACS.
+  
+  ```bash
+  python3 gmxextract.py --tpr run.tpr --gro run.gro --top topol.top --opt extra.json --format yaml --gmx_bin /path/to/gmx
+  ```
+
+- **Extract from archive**  
+  ```bash
+  python3 gmxextract.py --archive simulation.zip
+  ```
+### More examples and advanced usage
+See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
+
+
 
 # Optional metadata
 ```
@@ -295,10 +296,11 @@ curl -s https://gmd.ceitec.cz/api/annotate/"$uuid"/results -o metadata.json
 
 # Limitation
 
-The current version of the JSON schema for describing datasets is focused on datasets  
-created by GROMACS. That is, the schema uses attribute names based on the Gromacs parameters. Our metadata annotation extraction implementation is limited to GROMACS-generated datasets. The latest version of GROMACS MetaDump built on GROMACS 2024.3 is working for datasets created after 2015\.
+The current version of the JSON schema for describing datasets is focused on datasets created by GROMACS. That is, the schema uses attribute names based on the Gromacs parameters. Our metadata annotation extraction implementation is limited to GROMACS-generated datasets. The latest version of GROMACS MetaDump, built on GROMACS 2024.3, is working for all current datasets created after 2015.
+
+GROMACS MetaDump currently supports a subset of all GROMACS simulation file types. This limitation affects the annotation of water model and force field parameters. GROMACS MetaDump infers these annotations from the filenames of .itp files included in the analysed .top file, which may not always accurately reflect their actual contents, especially in cases involving custom or modified files.
 
 # Bug reporting
 
-If you encounter an error or have an idea for an improvement, please send a report to XXXX or open a GitHub issue. Thank you\!
+If you encounter an error or have an idea for an improvement, please send a report to Adrián Rošinec ([adrian@muni.cz](mailto:adrian@muni.cz)) or open a [GitHub issue](https://github.com/sb-ncbr/gromacs-metadump/issues). Thank you\!
 
