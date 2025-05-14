@@ -44,9 +44,21 @@ Users can preview and modify their metadata before finalising the annotation usi
 
 ## 3. Annotation editor
 
-![image](https://github.com/user-attachments/assets/fb7184bc-547e-42e2-b301-bb50569f11d5)
+The user is directed to the annotation page by clicking the *VIEW ANNOTATION* button on the annotation result page. On this page, the user can edit optional annotations and review those that have been automatically extracted.
 
-The web tool offers two export options, allowing users to download the metadata annotation as a JSON or YAML file.
+The layout of the page is divided into main and side panels. The central panel features a horizontal menu that allows the user to choose from four groups of metadata that can be manually edited.
+
+* In the **ADMINISTRATIVE** section, users can edit basic information such as the dataset name, author, and year of publication. They can also add details about the software used for simulation, including its name and version.
+
+* In the **OBJECT** section, users can modify information regarding the protein, ligand, and solvent involved in the experiment.
+
+* The **SIMULATION** section provides options for editing detailed information about the simulation experiment.
+
+* In the last section, **SYSTEM**, users can update data about the simulation model and the dimensions of the simulation box.
+
+On the right side of the page, users can select which data section they want to download. The web tool offers two export options, allowing users to download the metadata annotation as a JSON or YAML file.
+
+![image](https://github.com/user-attachments/assets/fb7184bc-547e-42e2-b301-bb50569f11d5)
 
 ### Example of `yaml` output
 `.yaml` file contains annotations for the dynamics experiment of molecular structure. This section contains structure identification data and experimental method information.
