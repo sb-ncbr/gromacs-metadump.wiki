@@ -5,8 +5,8 @@
 
 The tool provides three distinct modes of access: 
 * web-based user interface for interactive use, 
-* REST API for automated workflows,
-* CLI with possibility of running in the Docker container.
+* API for automated workflows,
+* CLI with the possibility of running in a Docker container.
 
 See more in the [Gromacs MetaDump Manual](./manual)
 
