@@ -4,6 +4,8 @@ GROMACS MetaDump is designed to help you create FAIR metadata annotations to a b
 
 The tool provides three distinct modes of access: a web-based user interface for interactive use, an API for automated workflows, and a Python script running in the Docker container.
 
+If you don't want to install your own instance of the software, a ready-to-use web interface is available at https://gmd.ceitec.cz.
+
 # Web application
 
 ## 1. The Main Page
@@ -61,7 +63,7 @@ On the right side of the page, users can select which data section they want to 
 ![image](https://github.com/user-attachments/assets/fb7184bc-547e-42e2-b301-bb50569f11d5)
 
 ### Example of `yaml` output
-`.yaml` file contains annotations for the dynamics experiment of molecular structure. This section contains structure identification data and experimental method information.
+The `.yaml` file contains annotations for the dynamics experiment of molecular structure. This section contains structure identification data and experimental method information.
 ```YAML
 administrative:  
   name: MD Tutorial - Lysozyme in Water  
@@ -168,16 +170,15 @@ DELETE https://gmd.ceitec.cz/api/annotate/{uuid}
 
 ---
 
-### Examples
-
-### `curl` Workflow
+### Example of API usage (with `curl`)
 
 ```bash
-# 1) Create
-resp=$(curl -s -X POST https://gmd.ceitec.cz/api/annotate   -F "tpr=@run.tpr"   -F "keep=true")
+# 1) Create a job
+# A file in tpr format is required (in this example the file is named run.tpr)
+resp=$(curl -s -X POST https://gmd.ceitec.cz/api/annotate -F "tpr=@run.tpr" -F "keep=true")
 uuid=$(echo "$resp" | jq -r .uuid)
 
-# 2) Poll until completed
+# 2) Wait until the job is completed
 while true; do
   status=$(curl -s https://gmd.ceitec.cz/api/annotate/"$uuid" | jq -r .status)
   echo "Status: $status"
@@ -185,10 +186,11 @@ while true; do
   sleep 5
 done
 
-# 3) Download results
+# 3) Download the results
+# A file with metadata annotations (metadata.json) is created
 curl -s https://gmd.ceitec.cz/api/annotate/"$uuid"/results -o metadata.json
 
-# 4) Delete job (if desired)
+# 4) Delete job results from the server (if desired)
 # curl -s -X DELETE https://gmd.ceitec.cz/api/annotate/"$uuid" -F "pin=<PIN>"
 ```
 
@@ -219,13 +221,13 @@ cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2
 
 With TPR only, the result is in JSON format
 ```
-pytohn3 gmxextract.py --tpr <path to TPR file> --format json
+python3 gmxextract.py --tpr <path to TPR file> --format json
 ```
 By default, output is JSON to stdout.
 
 ### Basic usage with container
 ```
-docker run --rm -v $(pwd)/data:/data cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2 \
+docker run --rm -v $(pwd)/data:/data cerit.io/ceitec-biodata-pub/gromacs-metadump-worker \
        python3 gmxextract.py --tpr /data/run.tpr --format json
 ```
 
@@ -270,8 +272,6 @@ This is mainly used if you are using more versions of GROMACS - our custom and y
 ### More examples and advanced usage
 See the advanced documentation in the [README](https://github.com/sb-ncbr/gromacs-metadump/tree/main/cli).
 
-
-
 # Optional metadata
 ```
 {
@@ -303,8 +303,6 @@ See the advanced documentation in the [README](https://github.com/sb-ncbr/gromac
     }
 }
 ```
-
-
 
 # Limitation
 

@@ -1,1 +1,1 @@
-**ELIXIR Czech Republic Node** tool is a part of services provided by ELIXIR – European research infrastructure for biological information. For other services provided by ELIXIR's Czech Republic Node visit [elixir-czech.cz/services](https://elixir-czech.cz/services).
+**ELIXIR Czech Republic Node** tool is a part of services provided by ELIXIR – European research infrastructure for biological information. For other services provided by ELIXIR's Czech Republic Node visit [elixir-czech.cz/services](https://www.elixir-czech.cz/services). 
