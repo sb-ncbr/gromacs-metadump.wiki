@@ -9,6 +9,6 @@ The tool provides three distinct modes of access:
 
 See more in the [GROMACS MetaDump Manual](./manual)
 
-If you don't want to install your own instance of the software, a ready-to-use web interface is available at https://gmd.ceitec.cz.
+You can install your own instance of the software by following the [installation instructions](./manual#Running-own-instance). If you don't want to install anything, a ready-to-use web interface is available at https://gmd.ceitec.cz.
 
 ![image](https://github.com/user-attachments/assets/e2fbcb08-0a9d-4ee5-bd53-ddb400ab5d44)

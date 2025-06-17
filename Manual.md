@@ -4,7 +4,7 @@ GROMACS MetaDump is designed to help you create FAIR metadata annotations to a b
 
 The tool provides three distinct modes of access: a web-based user interface for interactive use, an API for automated workflows, and a Python script running in the Docker container.
 
-If you don't want to install your own instance of the software, a ready-to-use web interface is available at https://gmd.ceitec.cz.
+You can install your own instance of the software by following the [installation instructions](./manual#Running-own-instance). If you don't want to install anything, a ready-to-use web interface is available at https://gmd.ceitec.cz.
 
 # Web application
 
@@ -200,9 +200,9 @@ Another way to execute GROMACS MetaDump is through the command line. This option
 
 ## Installation
 
-Installation requires downloading and installing our GROMACS `dump` utility version, which has been modified to export data about the simulation in JSON format effectively.
+Installation requires downloading and installing our GROMACS `gmx dump` utility version, which has been modified to export data about the simulation in JSON format effectively.
 
-1. git clone -b devel https://github.com/rrandiak/gromacs.git /path/to/download/gromacs
+1. git clone -b freeze/v2025.1 https://github.com/sb-ncbr/gromacs.git /path/to/download/gromacs
 2. Build and install this GROMACS
   - Refer to the official installation guide: https://manual.gromacs.org/documentation/current/install-guide/index.html
 3. Clone this repository - especially the cli folder of this repository.
@@ -211,8 +211,9 @@ Installation requires downloading and installing our GROMACS `dump` utility vers
 Ensure `gmx` binary is at `/opt/gromacs/bin/gmx` or for any custom path you will have to specify `--gmx_bin` for the extractor script.
 
 Or if you don't want to install anything, we have prepared our build of GROMACS with GROMACS MetaDump CLI in the Docker container:
+
 ```
-cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:v2.2
+cerit.io/ceitec-biodata-pub/gromacs-metadump-worker:latest
 ```
 
 ## Usage
@@ -304,13 +305,34 @@ See the advanced documentation in the [README](https://github.com/sb-ncbr/gromac
 }
 ```
 
+# Running own instance
+If you want to run your own instance of GROMACS MetaDump, you can do by following the steps below:
+
+```bash
+# Clone the repository
+git clone https://github.com/sb-ncbr/gromacs-metadump.git
+
+# Change to the MetaDump directory
+cd gromacs-metadump
+
+# If you you would like to also build own MetaDump Docker images (otherwise prepared images will be downloaded from our registry)
+docker compose build
+
+# Start the Docker containers
+docker compose up -d
+
+# You can check the logs
+docker compose logs -ft
+```
+
+Now You can use the MetaDump API at `http://localhost:5000/api/annotate` according to [API specification](#API-Usage). 
+
 # Limitation
 
-The current version of the JSON schema for describing datasets is focused on datasets created by GROMACS. That is, the schema uses attribute names based on the Gromacs parameters. Our metadata annotation extraction implementation is limited to GROMACS-generated datasets. The latest version of GROMACS MetaDump, built on GROMACS 2024.3, is working for all current datasets created after 2015.
+The current version of the JSON schema for describing datasets is focused on datasets created by GROMACS. That is, the schema uses attribute names based on the Gromacs parameters. Our metadata annotation extraction implementation is limited to GROMACS-generated datasets. The latest version of GROMACS MetaDump is working for GROMACS datasets created after 2015.
 
 GROMACS MetaDump currently supports a subset of all GROMACS simulation file types. This limitation affects the annotation of water model and force field parameters. GROMACS MetaDump infers these annotations from the filenames of .itp files included in the analysed .top file, which may not always accurately reflect their actual contents, especially in cases involving custom or modified files.
 
 # Bug reporting
 
 If you encounter an error or have an idea for an improvement, please send a report to Adrián Rošinec ([adrian@muni.cz](mailto:adrian@muni.cz)) or open a [GitHub issue](https://github.com/sb-ncbr/gromacs-metadump/issues). Thank you\!
-
