@@ -320,9 +320,6 @@ docker compose build
 
 # Start the Docker containers
 docker compose up -d
-
-# You can check the logs
-docker compose logs -ft
 ```
 
 Now You can use the MetaDump API at `http://localhost:5000/api/annotate` according to [API specification](#API-Usage). 
