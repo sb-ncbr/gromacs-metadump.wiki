@@ -325,7 +325,7 @@ docker compose up -d
 docker compose exec -T postgres psql -U postgres -d gmxmetadump < examples.sql
 ```
 
-Now You can use the MetaDump API at `http://localhost:5000/api/annotate` according to [API specification](#API-Usage). 
+For example, you can now use the MetaDump API at `http://localhost:5000/api/annotate` according to [API specification](#API-Usage). 
 
 # Limitation
 
