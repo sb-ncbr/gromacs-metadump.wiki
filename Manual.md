@@ -306,7 +306,7 @@ See the advanced documentation in the [README](https://github.com/sb-ncbr/gromac
 ```
 
 # Running own instance
-If you want to run your own instance of GROMACS MetaDump, you can do by following the steps below:
+If you want to run your own instance of GROMACS MetaDump, you can do by following the steps below. Docker must be installed on your machine (https://docs.docker.com/get-started/get-docker/).
 
 ```bash
 # Clone the repository
@@ -320,6 +320,9 @@ docker compose build
 
 # Start the Docker containers
 docker compose up -d
+
+# If you would like to try the prepared examples in the web interface, there is a need to run the example.sql file to fill the database with examples
+docker compose exec -T postgres psql -U postgres -d gmxmetadump < examples.sql
 ```
 
 Now You can use the MetaDump API at `http://localhost:5000/api/annotate` according to [API specification](#API-Usage). 
